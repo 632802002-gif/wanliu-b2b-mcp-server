@@ -1,0 +1,52 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "wanliu-b2b-mcp-server",
+  "description": "Zero-dependency MCP server exposing 5 production Apify Store B2B data & AI pricing actors (mc-tang) for Claude Desktop, Cursor, Windsurf, Cline, and n8n.",
+  "maintainers": [
+    "mc-tang"
+  ],
+  "environmentVariables": [
+    {
+      "name": "APIFY_TOKEN",
+      "description": "Required Apify API token from https://console.apify.com/account/integrations (mapped from apifyToken in client configs).",
+      "required": true
+    }
+  ],
+  "apifyToken": {
+    "env": "APIFY_TOKEN",
+    "required": true,
+    "obtainFrom": "https://console.apify.com/account/integrations"
+  },
+  "tools": [
+    {
+      "name": "get_llm_api_pricing_benchmark",
+      "actor": "mc-tang~llm-api-pricing-benchmark-api",
+      "pricing": "$2/1K results",
+      "description": "Benchmark live LLM API pricing, context windows, and monthly token cost estimates across major AI providers."
+    },
+    {
+      "name": "monitor_saas_pricing_changelog",
+      "actor": "mc-tang~saas-pricing-changelog-monitor",
+      "pricing": "$5/1K results",
+      "description": "Track competitor SaaS pricing/changelog pages and public GitHub repository releases and star counts."
+    },
+    {
+      "name": "scan_tech_launch_b2b_leads",
+      "actor": "mc-tang~tech-launch-lead-radar",
+      "pricing": "$5/1K results",
+      "description": "Find B2B and developer tool leads from recent Hacker News Show HN launches and high-momentum GitHub repos."
+    },
+    {
+      "name": "enrich_b2b_lead_email_techstack",
+      "actor": "mc-tang~b2b-lead-email-finder",
+      "pricing": "$8/1K results",
+      "description": "Enrich company domains with public contact emails, social links, and detected tech stack."
+    },
+    {
+      "name": "mine_ecommerce_saas_review_pains",
+      "actor": "mc-tang~ecommerce-review-pain-miner",
+      "pricing": "$5/1K results",
+      "description": "Mine customer reviews and public threads for ranked pain points, competitor 1-star gaps, and MVP opportunities."
+    }
+  ]
+}
